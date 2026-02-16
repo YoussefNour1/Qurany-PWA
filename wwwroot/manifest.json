@@ -1,0 +1,23 @@
+﻿{
+  "name": "القرآن الكريم",
+  "short_name": "القرآن",
+  "description": "تطبيق القرآن الكريم والتفسير الميسر",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#8e734b",
+  "icons": [
+    {
+      "src": "https://placehold.co/192x192/8e734b/FFF.png?text=Quran",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://placehold.co/512x512/8e734b/FFF.png?text=Quran",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

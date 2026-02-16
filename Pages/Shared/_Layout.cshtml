@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - القرآن الكريم</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="manifest" href="~/manifest.json">
+    <meta name="theme-color" content="#8e734b">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #2c3e50;
+            --card-bg: #ffffff;
+            --border-color: #e2d1b3;
+            --nav-shadow: rgba(0,0,0,0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a2a3a;
+            --text-color: #e0d5c1;
+            --card-bg: #243447;
+            --border-color: #34495e;
+            --nav-shadow: rgba(0,0,0,0.2);
+        }
+
+        body {
+            background-color: var(--bg-color) !important;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background-color: var(--card-bg) !important;
+            box-shadow: 0 2px 10px var(--nav-shadow);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'Amiri', serif;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--text-color) !important;
+        }
+
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 500;
+            margin-right: 20px;
+            opacity: 0.8;
+        }
+
+            .nav-link:hover {
+                color: #8e734b !important;
+                opacity: 1;
+            }
+
+        .card {
+            background-color: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border-color: var(--border-color) !important;
+            transition: all 0.3s ease;
+        }
+
+        .quran-page {
+            background-color: var(--card-bg) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        .quran-text {
+            color: var(--text-color) !important;
+        }
+
+        footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-color);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        #surahSearch {
+            background-color: rgba(255, 255, 255, 0.1) !important; 
+            border: 1px solid var(--border-color) !important;
+            color: var(--text-color) !important;
+            min-width: 250px;
+            transition: all 0.3s ease;
+        }
+
+            #surahSearch::placeholder {
+                color: var(--text-color) !important;
+                opacity: 0.6;
+            }
+
+            #surahSearch:focus {
+                background-color: var(--card-bg) !important;
+                box-shadow: 0 0 8px var(--border-color);
+                outline: none;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm mb-3">
+            <div class="container">
+                <a class="navbar-brand" asp-page="/Index">القرآن الكريم</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/Index">الرئيسية</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/About">عن المشروع</a>
+                        </li>
+                    </ul>
+                </div>
+                @if (ViewContext.RouteData.Values["page"]?.ToString() == "/Index" || ViewContext.RouteData.Values["page"]?.ToString() == "/")
+                {
+                    Console.WriteLine(ViewContext.RouteData.Values["page"]?.ToString());
+                    <form class="d-flex ms-auto">
+                        <input id="surahSearch" class="form-control me-2 rounded-pill px-4" type="search" placeholder="ابحث عن سورة أو رقمها..." aria-label="Search" style="border: 1px solid #8e734b; font-family: 'Amiri', serif;">
+                    </form>
+                }
+                
+                <button id="theme-toggle" class="btn btn-sm btn-outline-warning ms-3">
+                    🌙 الوضع الليلي
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer py-3 mt-5">
+        <div class="container text-center">
+            &copy; 2026 - مشروع القرآن الكريم - @ViewData["Title"]
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+<script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        toggleBtn.innerHTML = '☀️ الوضع النهاري';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        let theme = document.documentElement.getAttribute('data-theme');
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            toggleBtn.innerHTML = '🌙 الوضع الليلي';
+            localStorage.setItem('theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            toggleBtn.innerHTML = '☀️ الوضع النهاري';
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+    </script>
+    <script src="~/js/site.js" type="text/javascript"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('PWA Service Worker registered!', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('Service Worker failed:', err);
+                    });
+            });
+        }
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+            setTimeout(function () {
+                var someeLinks = document.querySelectorAll('a[href*="somee.com"]');
+                someeLinks.forEach(function(link) {
+                    if (link.parentElement && link.parentElement.tagName.toLowerCase() === 'center') {
+                        link.parentElement.style.display = 'none';
+                        link.parentElement.style.height = '0';
+                    }
+                });
+
+                var allDivs = document.querySelectorAll('div');
+                allDivs.forEach(function(div) {
+                    if(div.style.zIndex == "2147483647") {
+                        div.style.display = "none";
+                    }
+                });
+            }, 1500);
+        });
+    
+    </script>
+</body>
+</html>
